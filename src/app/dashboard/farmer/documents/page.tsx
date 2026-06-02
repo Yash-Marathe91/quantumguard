@@ -37,9 +37,10 @@ export default function FarmerDocumentsPage() {
         .from('farmer_profiles').select('id').eq('user_id', user.id).single();
 
       if (profile) {
-        setFarmerId(profile.id);
+        const p = profile as any;
+        setFarmerId(p.id);
         const { data: docs } = await supabase
-          .from('documents').select('*').eq('farmer_id', profile.id).order('created_at', { ascending: false });
+          .from('documents').select('*').eq('farmer_id', p.id).order('created_at', { ascending: false });
         setDocuments(docs || []);
       }
       setLoading(false);
@@ -85,7 +86,7 @@ export default function FarmerDocumentsPage() {
           file_path: path,
           file_size: selectedFile.size,
           mime_type: selectedFile.type,
-        })
+        } as any)
         .select()
         .single();
 
